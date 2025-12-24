@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goswami Saloon | Premium Unisex Salon in Kolkata</title>
+    <meta name="description" content="Goswami Saloon - Kolkata's finest destination for hair, skin, and bridal makeup. Located in Ballygunge. Book your appointment today.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Alpine.js -->
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Manrope"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    colors: {
+                        salon: {
+                            black: '#0a0a0a',
+                            dark: '#171717',
+                            gray: '#262626',
+                            gold: '#d4af37', // Premium Gold
+                            goldHover: '#b5952f',
+                            cream: '#f5f5f0',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .text-outline {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-300 bg-salon-black antialiased" x-data="{ mobileMenu: false, bookingModal: false }">
+
+    <!-- Navigation -->
+    <header class="fixed w-full top-0 z-50 bg-salon-black/90 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Mobile Toggle -->
+                <button @click="mobileMenu = !mobileMenu" class="lg:hidden text-white">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+
+                <!-- Logo -->
+                <a href="#" class="flex flex-col items-center group">
+                    <span class="font-serif text-3xl font-bold text-white tracking-widest uppercase">Goswami</span>
+                    <span class="text-[0.6rem] font-medium text-salon-gold uppercase tracking-[0.5em]">Saloon & Spa</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center space-x-10 text-xs font-semibold uppercase tracking-widest text-gray-400">
+                    <a href="#home" class="hover:text-salon-gold transition">Home</a>
+                    <a href="#services" class="hover:text-salon-gold transition">Services</a>
+                    <a href="#gallery" class="hover:text-salon-gold transition">Gallery</a>
+                    <a href="#pricing" class="hover:text-salon-gold transition">Pricing</a>
+                    <a href="#contact" class="hover:text-salon-gold transition">Contact</a>
+                </nav>
+
+                <!-- CTA -->
+                <div class="hidden lg:block">
+                    <button @click="bookingModal = true" class="border border-salon-gold text-salon-gold px-6 py-2 uppercase text-xs font-bold tracking-widest hover:bg-salon-gold hover:text-black transition duration-300">
+                        Book Now
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenu" 
+             x-transition 
+             class="lg:hidden fixed inset-0 z-40 bg-salon-black flex flex-col items-center justify-center space-y-8" x-cloak>
+            <button @click="mobileMenu = false" class="absolute top-6 right-6 text-white"><i data-lucide="x" class="w-8 h-8"></i></button>
+            <a href="#home" @click="mobileMenu = false" class="text-2xl font-serif text-white hover:text-salon-gold">Home</a>
+            <a href="#services" @click="mobileMenu = false" class="text-2xl font-serif text-white hover:text-salon-gold">Services</a>
+            <a href="#pricing" @click="mobileMenu = false" class="text-2xl font-serif text-white hover:text-salon-gold">Menu</a>
+            <a href="#contact" @click="mobileMenu = false" class="text-2xl font-serif text-white hover:text-salon-gold">Contact</a>
+            <button @click="bookingModal = true; mobileMenu = false" class="bg-salon-gold text-black px-8 py-3 uppercase font-bold tracking-widest">Book Appointment</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="h-screen hero-bg flex items-center justify-center relative">
+        <div class="text-center px-4 max-w-4xl mx-auto relative z-10">
+            <span class="text-salon-gold text-sm md:text-base uppercase tracking-[0.3em] mb-4 block animate-fade-in">Kolkata's Finest</span>
+            <h1 class="font-serif text-5xl md:text-8xl text-white font-bold mb-6 leading-none">
+                Redefining <br> <span class="italic font-light text-salon-gold">Elegance</span>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl font-light mb-10 max-w-xl mx-auto">
+                Experience luxury hair care, bespoke styling, and rejuvenating spa therapies in the heart of Ballygunge.
+            </p>
+            <div class="flex flex-col md:flex-row gap-6 justify-center">
+                <button @click="bookingModal = true" class="bg-salon-gold text-black px-10 py-4 uppercase text-sm font-bold tracking-widest hover:bg-white transition duration-300">
+                    Make an Appointment
+                </button>
+                <a href="#services" class="border border-white text-white px-10 py-4 uppercase text-sm font-bold tracking-widest hover:bg-white hover:text-black transition duration-300">
+                    View Services
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-salon-gold"></i>
+        </div>
+    </section>
+
+    <!-- About / Intro -->
+    <section class="py-24 bg-salon-dark">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2 grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-80 object-cover rounded-sm translate-y-8">
+                    <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-80 object-cover rounded-sm">
+                </div>
+                <div class="md:w-1/2">
+                    <h4 class="text-salon-gold uppercase tracking-widest text-xs mb-2">Since 2010</h4>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6">The Art of Beauty</h2>
+                    <p class="text-gray-400 leading-relaxed mb-6 font-light text-lg">
+                        At Goswami Saloon, we believe that style is a reflection of your personality. Our team of expert stylists and therapists use premium products (L'Oréal, Kérastase) to curate a look that is uniquely yours.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed mb-8 font-light">
+                        Whether it's a precision haircut, a glowing facial for Durga Puja, or bridal makeup for your big day, we ensure perfection in every stroke.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="text-center">
+                            <span class="block text-3xl font-serif text-white">15+</span>
+                            <span class="text-xs text-salon-gold uppercase tracking-wider">Years Exp.</span>
+                        </div>
+                        <div class="w-px h-10 bg-gray-700"></div>
+                        <div class="text-center">
+                            <span class="block text-3xl font-serif text-white">5k+</span>
+                            <span class="text-xs text-salon-gold uppercase tracking-wider">Happy Clients</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-salon-black relative overflow-hidden">
+        <!-- Decorative Text Background -->
+        <div class="absolute top-0 left-0 w-full h-full flex items-center justify-center overflow-hidden pointer-events-none opacity-5">
+            <span class="text-[20vw] font-serif font-bold text-outline whitespace-nowrap">SERVICES</span>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-salon-gold font-bold uppercase tracking-widest text-xs">Our Expertise</span>
+                <h2 class="font-serif text-4xl text-white mt-2">Curated Services</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="group bg-salon-dark p-8 border border-white/5 hover:border-salon-gold/50 transition duration-500">
+                    <div class="mb-6 text-salon-gold">
+                        <i data-lucide="scissors" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-4">Hair Styling</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed mb-6">
+                        Precision cuts, coloring, balayage, and keratin treatments tailored to your face shape and lifestyle.
+                    </p>
+                    <a href="#pricing" class="inline-block text-xs font-bold uppercase tracking-widest text-white border-b border-salon-gold pb-1 group-hover:text-salon-gold transition">View Prices</a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group bg-salon-dark p-8 border border-white/5 hover:border-salon-gold/50 transition duration-500">
+                    <div class="mb-6 text-salon-gold">
+                        <i data-lucide="sparkles" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-4">Skin & Facials</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed mb-6">
+                        Rejuvenating facials using O3+ and organic products to give you that festive Kolkata glow.
+                    </p>
+                    <a href="#pricing" class="inline-block text-xs font-bold uppercase tracking-widest text-white border-b border-salon-gold pb-1 group-hover:text-salon-gold transition">View Prices</a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group bg-salon-dark p-8 border border-white/5 hover:border-salon-gold/50 transition duration-500">
+                    <div class="mb-6 text-salon-gold">
+                        <i data-lucide="heart" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-4">Bridal & Groom</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed mb-6">
+                        Complete pre-wedding packages and HD makeup for the perfect Bengali wedding look.
+                    </p>
+                    <a href="#pricing" class="inline-block text-xs font-bold uppercase tracking-widest text-white border-b border-salon-gold pb-1 group-hover:text-salon-gold transition">View Prices</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery / Lookbook -->
+    <section id="gallery" class="py-24 bg-salon-dark">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-serif text-4xl text-white">Our Portfolio</h2>
+                    <p class="text-gray-400 mt-2 font-light">Real clients. Real results.</p>
+                </div>
+                <div class="hidden md:flex gap-2">
+                    <button class="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center text-white hover:bg-salon-gold hover:border-salon-gold hover:text-black transition"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+                    <button class="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center text-white hover:bg-salon-gold hover:border-salon-gold hover:text-black transition"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="group relative overflow-hidden h-80">
+                    <img src="https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-300">
+                        <p class="text-white font-serif">Bridal Makeup</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden h-80 md:translate-y-8">
+                    <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-300">
+                        <p class="text-white font-serif">Creative Haircolor</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden h-80">
+                    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-300">
+                        <p class="text-white font-serif">Men's Grooming</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden h-80 md:translate-y-8">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-300">
+                        <p class="text-white font-serif">Hydra Facial</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Menu -->
+    <section id="pricing" class="py-24 bg-salon-black">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center mb-16">
+                <i data-lucide="scissors" class="w-8 h-8 text-salon-gold mx-auto mb-4"></i>
+                <h2 class="font-serif text-4xl text-white">Service Menu</h2>
+                <div class="w-24 h-px bg-gray-800 mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Hair Section -->
+                <div>
+                    <h3 class="text-salon-gold font-bold uppercase tracking-widest text-sm mb-6">Hair</h3>
+                    <ul class="space-y-6">
+                        <li class="flex justify-between items-end border-b border-gray-800 pb-2">
+                            <div>
+                                <h4 class="text-white font-serif text-lg">Creative Haircut</h4>
+                                <p class="text-xs text-gray-500">Includes wash & blow-dry</p>
+                            </div>
+                            <span class="text-white font-mono">₹ 650</span>
+                        </li>
+                        <li class="flex justify-between items-end border-b border-gray-800 pb-2">
+                            <div>
+                                <h4 class="text-white font-serif text-lg">Root Touch Up</h4>
+                                <p class="text-xs text-gray-500">L'Oréal Majirel</p>
+                            </div>
+                            <span class="text-white font-mono">₹ 1200</span>
+                        </li>
+                        <li class="flex justify-between items-end border-b border-gray-800 pb-2">
+                            <div>
+                                <h4 class="text-white font-serif text-lg">Global Color</h4>
+                                <p class="text-xs text-gray-500">Ammonia Free</p>
+                            </div>
+                            <span class="text-white font-mono">₹ 3500+</span>
+                        </li>
+                        <li class="flex justify-between items-end border-b border-gray-800 pb-2">
+                            <div>
+                                <h4 class="text-white font-serif text-lg">Hair Spa</h4>
+                                <p class="text-xs text-gray-500">Repair / Hydration</p>
+                            </div>
+                            <span class="text-white font-mono">₹ 1500</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Skin Section -->
+                <div>
+                    <h3 class="text-salon-gold font-bold uppercase tracking-widest text-sm mb-6">Skin & Body</h3>
+                    <ul class="space-y-6">
+                        <li class="flex justify-between items-end border-b border-gray-800 pb-2">
+                            <div>
+                                <h4 class="text-white font-serif text-lg">Fruit Facial</h4>
+                                <p class="text-xs text-gray-500">Organic clean-up</p>
+                            </div>
+                            <span class="text-white font-mono">₹ 850</span>
+                        </li>
+                        <li class="flex justify-between items-end border-b border-gray-800 pb-2">
+                            <div>
+                                <h4 class="text-white font-serif text-lg">O3+ Whitening</h4>
+                                <p class="text-xs text-gray-500">Tan removal & glow</p>
+                            </div>
+                            <span class="text-white font-mono">₹ 2500</span>
+                        </li>
+                        <li class="flex justify-between items-end border-b border-gray-800 pb-2">
+                            <div>
+                                <h4 class="text-white font-serif text-lg">Manicure & Pedicure</h4>
+                                <p class="text-xs text-gray-500">Crystal Spa Kit</p>
+                            </div>
+                            <span class="text-white font-mono">₹ 1100</span>
+                        </li>
+                        <li class="flex justify-between items-end border-b border-gray-800 pb-2">
+                            <div>
+                                <h4 class="text-white font-serif text-lg">Party Makeup</h4>
+                                <p class="text-xs text-gray-500">MAC / Bobbi Brown</p>
+                            </div>
+                            <span class="text-white font-mono">₹ 2500</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-xs text-gray-500 mb-4">* Prices may vary based on hair length and product selection.</p>
+                <button @click="bookingModal = true" class="bg-salon-gold text-black px-8 py-3 uppercase font-bold tracking-widest hover:bg-white transition">Book Appointment</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-salon-dark pt-20 pb-8 border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+                <!-- Brand Info -->
+                <div class="text-center md:text-left">
+                    <h2 class="font-serif text-3xl font-bold text-white mb-6 tracking-wide">GOSWAMI</h2>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Kolkata's premier destination for luxury grooming. We combine technique with creativity to bring out your best version.
+                    </p>
+                    <div class="flex justify-center md:justify-start gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-salon-gray flex items-center justify-center text-gray-400 hover:bg-salon-gold hover:text-black transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-salon-gray flex items-center justify-center text-gray-400 hover:bg-salon-gold hover:text-black transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="text-center md:text-left">
+                    <h4 class="text-salon-gold font-bold uppercase tracking-widest text-xs mb-6">Visit Us</h4>
+                    <div class="space-y-4 text-gray-400 text-sm">
+                        <p class="flex items-start justify-center md:justify-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-salon-gold mt-1"></i>
+                            <span>123, Rashbehari Avenue,<br>Ballygunge, Kolkata - 700029</span>
+                        </p>
+                        <p class="flex items-center justify-center md:justify-start gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-salon-gold"></i>
+                            <span>+91 98765 43210</span>
+                        </p>
+                        <p class="flex items-center justify-center md:justify-start gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-salon-gold"></i>
+                            <span>hello@goswamisaloon.com</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Opening Hours -->
+                <div class="text-center md:text-left">
+                    <h4 class="text-salon-gold font-bold uppercase tracking-widest text-xs mb-6">Hours</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex justify-center md:justify-between border-b border-gray-800 pb-2">
+                            <span>Mon - Fri</span>
+                            <span>10:00 AM - 8:00 PM</span>
+                        </li>
+                        <li class="flex justify-center md:justify-between border-b border-gray-800 pb-2">
+                            <span>Saturday</span>
+                            <span>10:00 AM - 9:00 PM</span>
+                        </li>
+                        <li class="flex justify-center md:justify-between border-b border-gray-800 pb-2">
+                            <span>Sunday</span>
+                            <span>11:00 AM - 7:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600">
+                <p>&copy; 2025 Goswami Saloon. All rights reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div x-show="bookingModal" class="fixed inset-0 z-[100] flex items-center justify-center px-4" x-cloak>
+        <div @click="bookingModal = false" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div class="bg-salon-dark border border-gray-800 w-full max-w-md relative z-10 p-8 shadow-2xl"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 translate-y-10"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 translate-y-10">
+            
+            <button @click="bookingModal = false" class="absolute top-4 right-4 text-gray-500 hover:text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
+            
+            <h3 class="font-serif text-2xl text-white mb-2">Book Appointment</h3>
+            <p class="text-gray-400 text-sm mb-6">Fill in the details below and we will confirm your slot.</p>
+            
+            <form class="space-y-4" onsubmit="event.preventDefault(); alert('Booking Request Sent! We will contact you shortly.'); bookingModal = false;">
+                <div>
+                    <label class="block text-xs uppercase font-bold text-gray-500 mb-1">Name</label>
+                    <input type="text" class="w-full bg-black border border-gray-700 text-white p-3 text-sm focus:outline-none focus:border-salon-gold" required>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase font-bold text-gray-500 mb-1">Phone</label>
+                    <input type="tel" class="w-full bg-black border border-gray-700 text-white p-3 text-sm focus:outline-none focus:border-salon-gold" required>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase font-bold text-gray-500 mb-1">Service</label>
+                    <select class="w-full bg-black border border-gray-700 text-white p-3 text-sm focus:outline-none focus:border-salon-gold">
+                        <option>Haircut / Styling</option>
+                        <option>Facial / Skin</option>
+                        <option>Makeup</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase font-bold text-gray-500 mb-1">Preferred Date</label>
+                    <input type="date" class="w-full bg-black border border-gray-700 text-white p-3 text-sm focus:outline-none focus:border-salon-gold">
+                </div>
+                <button type="submit" class="w-full bg-salon-gold text-black font-bold py-3 uppercase tracking-widest text-sm hover:bg-white transition mt-2">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
